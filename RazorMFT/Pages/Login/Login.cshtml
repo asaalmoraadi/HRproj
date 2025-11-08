@@ -1,0 +1,8 @@
+﻿@page
+@model RazorMFT.Pages.Login.LoginModel
+
+<div>
+    <label asp-for="LoginViewModel.Username"></label>
+    <input asp-for="LoginViewModel.Username" type="text" />
+    <span asp-validation-for="LoginViewModel.Username" class="text-danger"></span>
+</div>
