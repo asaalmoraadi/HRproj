@@ -1,0 +1,50 @@
+﻿@using System.Globalization
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName"
+      dir="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HR Portal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/Style.css" asp-append-version="true" />
+</head>
+<body class="@(CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "")">
+
+    <div class="login-layout">
+        @RenderBody()
+    </div>
+
+    <script>
+        let currentLang = '@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fa' ? 'en' : 'fa';
+            document.body.classList.toggle('rtl', currentLang === 'fa');
+            document.documentElement.lang = currentLang;
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) el.textContent = text;
+            });
+
+            document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+                const placeholder = el.getAttribute(`data-placeholder-${currentLang}`);
+                if (placeholder) el.placeholder = placeholder;
+            });
+
+            const langBtn = document.getElementById('langTextHeader') || document.getElementById('langTextReg');
+            if (langBtn) langBtn.textContent = currentLang === 'fa' ? 'English' : 'فارسی';
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const lang = localStorage.getItem('lang') || 'fa';
+            if (lang !== currentLang) toggleLanguage();
+        });
+    </script>
+
+</body>
+</html>
+
+                

@@ -1,0 +1,78 @@
+﻿@page
+@model RazorMFT.Pages.Request.OvertimePermissionModel
+@{
+}
+
+<div id="overtimePermissionPage" class="">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1" data-en="Overtime Permission" data-fa="مجوز اضافه‌کاری">مجوز اضافه‌کاری</h4>
+            <p class="text-muted mb-0" data-en="Request permission for overtime work" data-fa="درخواست مجوز برای اضافه‌کاری">درخواست مجوز برای اضافه‌کاری</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="card-header-custom">
+            <h5><i class="bi bi-clock-history text-primary"></i> <span data-en="New Overtime Request" data-fa="درخواست اضافه‌کاری جدید">درخواست اضافه‌کاری جدید</span></h5>
+        </div>
+        <div class="card-body-custom">
+
+            <div class="alert alert-info-custom mb-4">
+                <i class="bi bi-info-circle me-2"></i>
+                <span data-en="Overtime requests must be submitted at least 24 hours in advance. Your accumulated overtime this month: 12 hours."
+                      data-fa="درخواست اضافه‌کاری باید حداقل 24 ساعت قبل ارسال شود. مجموع اضافه‌کاری شما این ماه: 12 ساعت.">
+                    درخواست اضافه‌کاری باید حداقل 24 ساعت قبل ارسال شود. مجموع اضافه‌کاری شما این ماه: 12 ساعت.
+                </span>
+            </div>
+
+            <form method="post" id="overtimeForm">
+                <div class="row g-4">
+
+                    <!-- Overtime Type -->
+                    <div class="col-md-6">
+                        <label class="form-label" data-en="Permission Type" data-fa="نوع مجوز">نوع مجوز <span class="text-danger">*</span></label>
+                        <select class="form-select" asp-for="OvertimeRequest.OvertimeType" required>
+                            <option value="">انتخاب نوع مجوز</option>
+                            <option value="1">اضافه‌کاری روزانه</option>
+                            <option value="2">اضافه‌کاری ماهانه</option>
+                        </select>
+                    </div>
+
+                    <!-- Date -->
+                    <div class="col-md-6">
+                        <label class="form-label" data-en="Date" data-fa="تاریخ">تاریخ <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="OvertimeRequest.Date" required />
+                    </div>
+
+                  
+
+                    <!-- Estimated Hours -->
+                    <div class="col-md-6">
+                        <label class="form-label" data-en="Estimated Hours" data-fa="ساعت تخمینی">ساعت تخمینی</label>
+                        <input type="number" class="form-control" asp-for="OvertimeRequest.Hours" placeholder="0" min="1" max="24" />
+                    </div>
+
+
+                    <!-- Description -->
+                    <div class="col-12">
+                        <label class="form-label" data-en="Description / Notes" data-fa="توضیحات / یادداشت‌ها">توضیحات / یادداشت‌ها <span class="text-danger">*</span></label>
+                        <textarea class="form-control" asp-for="OvertimeRequest.Description" rows="4" placeholder="دلیل اضافه‌کاری و وظایف را توضیح دهید..."></textarea>
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+                <div class="d-flex justify-content-end gap-3">
+                    <button type="reset" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle me-2"></i><span data-en="Cancel" data-fa="انصراف">انصراف</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send me-2"></i><span data-en="Submit Request" data-fa="ارسال درخواست">ارسال درخواست</span>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

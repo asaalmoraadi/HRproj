@@ -1,0 +1,98 @@
+﻿@page
+@model RazorMFT.Pages.Request.LeaveRequestModel
+@{
+}
+
+<div id="leaveRequestPage" class="">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <h4 class="mb-1" data-fa="درخواست مرخصی" data-en="Leave Request">درخواست مرخصی</h4>
+        <p class="text-muted mb-0" data-fa="ثبت درخواست مرخصی جدید" data-en="Submit a new leave request">ثبت درخواست مرخصی جدید</p>
+    </div>
+
+    <!-- Leave Request Form Card -->
+    <div class="content-card">
+        <div class="card-header-custom">
+            <h5><i class="bi bi-calendar-plus text-primary"></i> <span data-fa="فرم درخواست مرخصی" data-en="Leave Request Form">فرم درخواست مرخصی</span></h5>
+        </div>
+        <div class="card-body-custom">
+
+            <!-- Info Alert -->
+            <div class="alert alert-info-custom mb-4">
+                <i class="bi bi-info-circle me-2"></i>
+                <span data-fa="مانده مرخصی استحقاقی شما: ۱۸ روز. لطفاً از عدم تداخل با سایر درخواست‌ها اطمینان حاصل کنید."
+                      data-en="Your leave balance: 18 days. Please ensure no conflicts with other requests.">
+                    مانده مرخصی استحقاقی شما: ۱۸ روز. لطفاً از عدم تداخل با سایر درخواست‌ها اطمینان حاصل کنید.
+                </span>
+            </div>
+
+            <form method="post" id="leaveRequestForm">
+                <div class="row g-4">
+
+                    <!-- LeaveType -->
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            <span data-fa="نوع مرخصی" data-en="Leave Type">نوع مرخصی</span>
+                            <span class="required">*</span>
+                        </label>
+                        <select class="form-select" asp-for="LeaveRequest.LeaveType" required onchange="handleLeaveTypeChange()">
+                            <option value="">انتخاب کنید...</option>
+                            <option value="1">ساعتی</option>
+                            <option value="2">روزانه</option>
+                            <option value="3">استعلاجی</option>
+                        </select>
+                    </div>
+
+                    <!-- LeaveDate -->
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            <span data-fa="تاریخ مرخصی" data-en="Leave Date">تاریخ مرخصی</span>
+                            <span class="required">*</span>
+                        </label>
+                        <input type="date" class="form-control" asp-for="LeaveRequest.LeaveDate" required />
+                    </div>
+
+                    <!-- StartTime (Hourly) -->
+                    <div class="col-md-6 conditional-field" id="leaveStartTimeField">
+                        <label class="form-label">
+                            <span data-fa="ساعت شروع" data-en="Start Time">ساعت شروع</span>
+                        </label>
+                        <input type="time" class="form-control" asp-for="LeaveRequest.StartTime" />
+                    </div>
+
+                    <!-- EndTime (Hourly) -->
+                    <div class="col-md-6 conditional-field" id="leaveEndTimeField">
+                        <label class="form-label">
+                            <span data-fa="ساعت پایان" data-en="End Time">ساعت پایان</span>
+                        </label>
+                        <input type="time" class="form-control" asp-for="LeaveRequest.EndTime" />
+                    </div>
+
+                    <!-- Description -->
+                    <div class="col-12">
+                        <label class="form-label">
+                            <span data-fa="توضیحات" data-en="Description / Notes">توضیحات</span>
+                        </label>
+                        <textarea class="form-control" asp-for="LeaveRequest.Description" rows="4"
+                                  placeholder="توضیحات تکمیلی را وارد کنید..."></textarea>
+                    </div>
+
+                </div>
+
+                <!-- Form Actions -->
+                <hr class="my-4">
+                <div class="d-flex justify-content-end gap-3">
+                    <button type="reset" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle me-2"></i>
+                        <span data-fa="انصراف" data-en="Cancel">انصراف</span>
+                    </button>
+                    <button type="submit"  class="btn btn-primary">
+                        <i class="bi bi-send me-2"></i>
+                        <span data-fa="ثبت درخواست" data-en="Submit Request">ثبت درخواست</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

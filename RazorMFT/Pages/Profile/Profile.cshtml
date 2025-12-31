@@ -1,0 +1,84 @@
+﻿@page
+@model RazorMFT.Pages.Profile.ProfileModel
+@{
+}
+
+<div id="profilePage">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <h4 class="mb-1">پروفایل من</h4>
+        <p class="text-muted mb-0">مشاهده و ویرایش اطلاعات کاربری</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Profile Card -->
+        <div class="col-lg-4">
+            <div class="content-card text-center p-4">
+
+                <!-- Avatar -->
+                <div style="
+                    width: 100px;
+                    height: 100px;
+                    background: var(--primary-blue);
+                    border-radius: 50%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 2.5rem;
+                    color: white;
+                    font-weight: 600;
+                    margin: 0 auto 1rem;">
+                    @Model.CurrentUser.FirstName?[0]@Model.CurrentUser.LastName?[0]
+                </div>
+
+                <!-- Full Name -->
+                <h5 class="mb-1">
+                    @Model.CurrentUser.FirstName @Model.CurrentUser.LastName
+                </h5>
+
+                <!-- Position -->
+                <p class="text-muted mb-2">
+                    @Model.CurrentUser.Position
+                </p>
+
+                <!-- Department -->
+                <span class="badge bg-primary bg-opacity-10 text-primary">
+                    @Model.CurrentUser.Department
+                </span>
+
+                <hr class="my-4">
+
+                <!-- Email -->
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-envelope text-primary ms-3" style="font-size: 1.25rem;"></i>
+                    <div>
+                        <small class="text-muted d-block">ایمیل</small>
+                        <span>@Model.CurrentUser.Email</span>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-phone text-primary ms-3" style="font-size: 1.25rem;"></i>
+                    <div>
+                        <small class="text-muted d-block">تلفن</small>
+                        <span>@Model.CurrentUser.PhoneNumber</span>
+                    </div>
+                </div>
+
+                <!-- Employee Id -->
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-person-badge text-primary ms-3" style="font-size: 1.25rem;"></i>
+                    <div>
+                        <small class="text-muted d-block">کد پرسنلی</small>
+                        <span>@Model.CurrentUser.Id</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

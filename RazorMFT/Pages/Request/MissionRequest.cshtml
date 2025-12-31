@@ -1,0 +1,78 @@
+﻿@page
+@model RazorMFT.Pages.Request.MissionRequestModel
+@{
+}
+
+<div id="missionRequestPage" class="">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1" data-en="Mission Request" data-fa="درخواست ماموریت">درخواست ماموریت</h4>
+            <p class="text-muted mb-0" data-en="Submit a new mission request for approval" data-fa="ارسال درخواست ماموریت برای تایید">ارسال درخواست ماموریت برای تایید</p>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <div class="card-header-custom">
+            <h5><i class="bi bi-briefcase text-primary"></i> <span data-en="New Mission Request" data-fa="درخواست ماموریت جدید">درخواست ماموریت جدید</span></h5>
+        </div>
+        <div class="card-body-custom">
+
+            <form method="post" id="missionForm">
+                <div class="row g-4">
+
+                    <!-- Mission Type -->
+                    <div class="col-md-6">
+                        <label class="form-label" data-en="Mission Type" data-fa="نوع ماموریت">نوع ماموریت <span class="text-danger">*</span></label>
+                        <select class="form-select" asp-for="MissionRequest.MissionType" required>
+                            <option value="">انتخاب نوع ماموریت</option>
+                            <option value="1">ساعتی</option>
+                            <option value="2">روزانه</option>
+                            <option value="3">خارج شهر</option>
+                        </select>
+                    </div>
+
+                    <!-- Start Date -->
+                    <div class="col-md-6">
+                        <label class="form-label" data-en="Start Date" data-fa="تاریخ شروع">تاریخ شروع <span class="text-danger">*</span></label>
+                        <input type="date" class="form-control" asp-for="MissionRequest.StartDate" required />
+                    </div>
+
+                    <!-- Start Time -->
+                    <div class="col-md-6">
+                        <label class="form-label" data-en="Start Time" data-fa="ساعت شروع">ساعت شروع <span class="text-danger">*</span></label>
+                        <input type="time" class="form-control" asp-for="MissionRequest.StartTime" required />
+                    </div>
+
+                    <!-- End Time -->
+                    <div class="col-md-6">
+                        <label class="form-label" data-en="End Time" data-fa="ساعت پایان">ساعت پایان <span class="text-danger">*</span></label>
+                        <input type="time" class="form-control" asp-for="MissionRequest.EndTime" required />
+                    </div>
+
+                
+                    <!-- Description -->
+                    <div class="col-12">
+                        <label class="form-label" data-en="Description / Notes" data-fa="توضیحات / یادداشت‌ها">توضیحات / یادداشت‌ها <span class="text-danger">*</span></label>
+                        <textarea class="form-control" asp-for="MissionRequest.Description" rows="4"
+                                  placeholder="هدف و جزئیات ماموریت خود را توضیح دهید..."></textarea>
+                    </div>
+
+                </div>
+
+                <hr class="my-4">
+                <div class="d-flex justify-content-end gap-3">
+                    <button type="reset" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-circle me-2"></i>
+                        <span data-en="Cancel" data-fa="انصراف">انصراف</span>
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send me-2"></i>
+                        <span data-en="Submit Request" data-fa="ارسال درخواست">ارسال درخواست</span>
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

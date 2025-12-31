@@ -1,0 +1,250 @@
+﻿
+@page
+@model RazorMFT.Pages.Register.RegisterModel
+@{
+    Layout = "_Login";
+}
+
+<!DOCTYPE html>
+<html lang="@CultureInfo.CurrentCulture.Name" dir="@(CultureInfo.CurrentCulture.Name == "fa-IR" ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - پورتال منابع انسانی</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/Style.css" asp-append-version="true" />
+    <style>
+        body[dir="rtl"] {
+            direction: rtl;
+        }
+
+            body[dir="rtl"] .input-group > :not(:last-child) {
+                border-radius: 0 .375rem .375rem 0;
+            }
+
+            body[dir="rtl"] .input-group > :last-child {
+                border-radius: .375rem 0 0 .375rem;
+            }
+    </style>
+    
+</head>
+<body>
+    <div class="login-container d-flex align-items-center justify-content-center p-3">
+        <!-- Register Card -->
+        <div class="register-card" id="registerCard">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <h4 class="text-gray-800 mb-1" data-en="Create Account" data-fa="ایجاد حساب کاربری">ایجاد حساب کاربری</h4>
+                <p class="text-muted mb-0" data-en="Join the HR Portal today" data-fa="همین امروز به پورتال منابع انسانی بپیوندید">همین امروز به پورتال منابع انسانی بپیوندید</p>
+            </div>
+            <div class="p-3">
+                <form method="post" id="registerForm">
+                    <div class="row g-2">
+                        <!-- Personal Information Section -->
+                        <div class="col-12">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">
+                                <i class="bi bi-person-circle me-2"></i>
+                                <span data-en="Personal Information" data-fa="اطلاعات شخصی">اطلاعات شخصی</span>
+                            </h6>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label asp-for="RegisterViewModel.FirstName" class="form-label">
+                                <span data-en="First Name" data-fa="نام">نام</span> <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="RegisterViewModel.FirstName" class="form-control" placeholder="نام" data-placeholder-en="First name" data-placeholder-fa="نام" required />
+                            <span asp-validation-for="RegisterViewModel.FirstName" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label asp-for="RegisterViewModel.LastName" class="form-label">
+                                <span data-en="Last Name" data-fa="نام خانوادگی">نام خانوادگی</span> <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="RegisterViewModel.LastName" class="form-control" placeholder="نام خانوادگی" data-placeholder-en="Last name" data-placeholder-fa="نام خانوادگی" required />
+                            <span asp-validation-for="RegisterViewModel.LastName" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label asp-for="RegisterViewModel.Email" class="form-label">
+                                <span data-en="Email" data-fa="ایمیل">ایمیل</span> <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                                <input asp-for="RegisterViewModel.Email" class="form-control" placeholder="ایمیل" data-placeholder-en="Email" data-placeholder-fa="ایمیل" required />
+                            </div>
+                            <span asp-validation-for="RegisterViewModel.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <label asp-for="RegisterViewModel.PhoneNumber" class="form-label">
+                                <span data-en="Phone Number" data-fa="شماره موبایل">شماره موبایل</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-phone"></i></span>
+                                <input asp-for="RegisterViewModel.PhoneNumber" class="form-control" placeholder="شماره موبایل" data-placeholder-en="Phone" data-placeholder-fa="شماره موبایل" />
+                            </div>
+                        </div>
+
+                        <!-- Work Information Section -->
+                        <div class="col-12 mt-3">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">
+                                <i class="bi bi-briefcase me-2"></i>
+                                <span data-en="Work Information" data-fa="اطلاعات شغلی">اطلاعات شغلی</span>
+                            </h6>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="RegisterViewModel.Department" class="form-label">
+                                <span data-en="Department" data-fa="دپارتمان">دپارتمان</span> <span class="text-danger">*</span>
+                            </label>
+                            <select asp-for="RegisterViewModel.Department" class="form-select" required>
+                                <option value="" data-en="Select department" data-fa="انتخاب دپارتمان">انتخاب دپارتمان</option>
+                                <option value="IT" data-en="Information Technology" data-fa="فناوری اطلاعات">فناوری اطلاعات</option>
+                                <option value="HR" data-en="Human Resources" data-fa="منابع انسانی">منابع انسانی</option>
+                                <option value="Finance" data-en="Finance" data-fa="مالی">مالی</option>
+                                <option value="Marketing" data-en="Marketing" data-fa="بازاریابی">بازاریابی</option>
+                                <option value="Operations" data-en="Operations" data-fa="عملیات">عملیات</option>
+                                <option value="Sales" data-en="Sales" data-fa="فروش">فروش</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="RegisterViewModel.Position" class="form-label">
+                                <span data-en="Position" data-fa="سمت شغلی">سمت شغلی</span> <span class="text-danger">*</span>
+                            </label>
+                            <input asp-for="RegisterViewModel.Position" class="form-control" placeholder="سمت شغلی خود را وارد کنید" data-placeholder-en="Enter your position" data-placeholder-fa="سمت شغلی خود را وارد کنید" required />
+                        </div>
+
+                        <!-- Security Section -->
+                        <div class="col-12 mt-3">
+                            <h6 class="text-primary mb-3 border-bottom pb-2">
+                                <i class="bi bi-shield-lock me-2"></i>
+                                <span data-en="Security" data-fa="امنیت">امنیت</span>
+                            </h6>
+                        </div>
+
+                        <!-- username -->
+                        <div class="col-md-6">
+                            <label asp-for="RegisterViewModel.Username" class="form-label">
+                                <span data-en="Username" data-fa="نام کاربری">نام کاربری</span> <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                                <input asp-for="RegisterViewModel.Username" class="form-control" placeholder="نام کاربری" data-placeholder-en="User Name" data-placeholder-fa="نام کاربری" required />
+                                <button class="btn btn-light border" type="button" onclick="togglePassword('Input_Password', 'toggleIconReg')">
+                                    <i class="bi bi-eye" id="toggleIconReg"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="RegisterViewModel.Username" class="text-danger"></span>
+                        </div>
+                        <!-- password -->
+                        <div class="col-md-6">
+                            <label asp-for="RegisterViewModel.Password" class="form-label">
+                                <span data-en="Password" data-fa="رمز عبور">رمز عبور</span> <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                                <input asp-for="RegisterViewModel.Password" class="form-control" placeholder="رمز عبور جدید" data-placeholder-en="Create password" data-placeholder-fa="رمز عبور جدید" required />
+                                <button class="btn btn-light border" type="button" onclick="togglePassword('Input_Password', 'toggleIconReg')">
+                                    <i class="bi bi-eye" id="toggleIconReg"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted" data-en="Minimum 6 characters" data-fa="حداقل ۶ کاراکتر">حداقل ۶ کاراکتر</small>
+                            <span asp-validation-for="RegisterViewModel.Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="RegisterViewModel.ConfirmPassword" class="form-label">
+                                <span data-en="Confirm Password" data-fa="تکرار رمز عبور">تکرار رمز عبور</span> <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-lock-fill"></i></span>
+                                <input asp-for="RegisterViewModel.ConfirmPassword" class="form-control" placeholder="تکرار رمز عبور" data-placeholder-en="Confirm password" data-placeholder-fa="تکرار رمز عبور" required />
+                                <button class="btn btn-light border" type="button" onclick="togglePassword('Input_ConfirmPassword', 'toggleIconRegConfirm')">
+                                    <i class="bi bi-eye" id="toggleIconRegConfirm"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="RegisterViewModel.ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <!-- Terms and Submit -->
+                        <div class="col-12 mt-3">
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                <label class="form-check-label text-muted" for="agreeTerms">
+                                    <span data-en="I agree to the" data-fa="با">با</span>
+                                    <a href="#" class="text-decoration-none" data-en="Terms & Conditions" data-fa="قوانین و مقررات">قوانین و مقررات</a>
+                                    <span data-en="and" data-fa="و">و</span>
+                                    <a href="#" class="text-decoration-none" data-en="Privacy Policy" data-fa="سیاست حفظ حریم خصوصی">سیاست حفظ حریم خصوصی</a>
+                                    <span data-en="agree" data-fa="موافقم">موافقم</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div>
+                                    <span class="text-muted" data-en="Already have an account?" data-fa="قبلاً حساب دارید؟">قبلاً حساب دارید؟</span>
+                                    <a asp-page="/Account/Login" class="text-decoration-none fw-semibold" data-en="Sign In" data-fa="ورود">ورود</a>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="lang-toggle" onclick="toggleLanguage()">
+                                        <i class="bi bi-globe"></i>
+                                        <span id="langTextReg">English</span>
+                                    </button>
+                                    <button type="submit" class="btn btn-primary px-3 py-1">
+                                        <i class="bi bi-person-plus me-2"></i>
+                                        <span data-en="Create Account" data-fa="ایجاد حساب">ایجاد حساب</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        function togglePassword(fieldId, iconId) {
+            const field = document.querySelector('[asp-for="' + fieldId.replace('Input_', '') + '"]') || document.getElementById(fieldId.replace('Input_', ''));
+            const icon = document.getElementById(iconId);
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                field.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+
+        function toggleLanguage() {
+        const html = document.documentElement;
+        const currentLang = html.lang;
+        const newLang = currentLang === 'fa-IR' ? 'en-US' : 'fa-IR';
+        html.lang = newLang;
+        html.dir = newLang === 'fa-IR' ? 'rtl' : 'ltr';
+        const body = document.body;
+        body.style.textAlign = newLang === 'fa-IR' ? 'right' : 'left';
+        document.querySelectorAll('[data-en], [data-fa]').forEach(el => {
+            const tag = el.tagName.toLowerCase();
+            if (['span', 'h4', 'p', 'small'].includes(tag)) {
+                el.textContent = el.getAttribute(`data-${newLang === 'fa-IR' ? 'fa' : 'en'}`);
+            }
+        });
+        document.querySelectorAll('[data-placeholder-en], [data-placeholder-fa]').forEach(input => {
+            input.placeholder = input.getAttribute(`data-placeholder-${newLang === 'fa-IR' ? 'fa' : 'en'}`);
+        });
+        document.querySelectorAll('option[data-en], option[data-fa]').forEach(opt => {
+            opt.textContent = opt.getAttribute(`data-${newLang === 'fa-IR' ? 'fa' : 'en'}`);
+        });
+        const langText = document.getElementById('langTextReg');
+        langText.textContent = newLang === 'fa-IR' ? 'English' : 'فارسی';
+    }
+    </script>
+</body>
+</html>

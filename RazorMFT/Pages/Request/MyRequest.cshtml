@@ -1,0 +1,167 @@
+﻿@page
+@model RazorMFT.Pages.Request.MyRequestModel
+@{
+}
+@using Domain.Enumerations
+<!-- ==================== MY REQUESTS PAGE ==================== -->
+<div id="myRequestsPage" >
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <h4 class="mb-1" data-fa="درخواست‌های من" data-en="My Requests">درخواست‌های من</h4>
+        <p class="text-muted mb-0" data-fa="مشاهده و پیگیری درخواست‌های ثبت شده" data-en="View and track your submitted requests">مشاهده و پیگیری درخواست‌های ثبت شده</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="content-card mb-4">
+        <div class="card-body-custom py-3">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label small" data-fa="نوع درخواست" data-en="Request Type">نوع درخواست</label>
+                    <select class="form-select form-select-sm">
+                        <option value="" data-fa="همه" data-en="All Types">همه</option>
+                        <option value="leave" data-fa="مرخصی" data-en="Leave">مرخصی</option>
+                        <option value="overtime" data-fa="اضافه‌کار" data-en="Overtime">اضافه‌کار</option>
+                        <option value="mission" data-fa="ماموریت" data-en="Mission">ماموریت</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small" data-fa="وضعیت" data-en="Status">وضعیت</label>
+                    <select class="form-select form-select-sm">
+                        <option value="" data-fa="همه" data-en="All Status">همه</option>
+                        <option value="pending" data-fa="در انتظار" data-en="Pending">در انتظار</option>
+                        <option value="approved" data-fa="تایید شده" data-en="Approved">تایید شده</option>
+                        <option value="rejected" data-fa="رد شده" data-en="Rejected">رد شده</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small" data-fa="از تاریخ" data-en="From Date">از تاریخ</label>
+                    <input type="date" class="form-control form-control-sm">
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-primary btn-sm w-100">
+                        <i class="bi bi-search me-2"></i>
+                        <span data-fa="جستجو" data-en="Search">جستجو</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Requests Table -->
+    <div class="content-card">
+        <div class="card-header-custom d-flex justify-content-between align-items-center">
+            <h5><i class="bi bi-file-text text-primary"></i> <span data-fa="لیست درخواست‌ها" data-en="Request List">لیست درخواست‌ها</span></h5>
+            <span class="badge bg-secondary">
+                @Model.Requests.Count درخواست
+            </span>
+        </div>
+        <div class="card-body-custom p-0">
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th data-fa="شماره" data-en="ID">شماره</th>
+                            <th data-fa="نوع" data-en="Type">نوع</th>
+                            <th data-fa="جزئیات" data-en="Details">جزئیات</th>
+                            <th data-fa="تاریخ" data-en="Date">تاریخ</th>
+                            <th data-fa="وضعیت" data-en="Status">وضعیت</th>
+                            <th data-fa="عملیات" data-en="Actions">عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Requests)
+                        {
+                            <tr>
+                                <!-- ID -->
+                                <td><strong>#@item.Id</strong></td>
+
+                                <!-- Type -->
+                                <td>
+                                    @switch (item.RequestType)
+                                    {
+                                        case Domain.Enumerations.RequestType.Leave:
+                                            <span class="badge bg-primary bg-opacity-10 text-primary">مرخصی</span>
+                                            break;
+                                        case Domain.Enumerations.RequestType.Overtime:
+                                            <span class="badge text-white" style="background: var(--info-purple);">اضافه‌کار</span>
+                                            break;
+                                        case Domain.Enumerations.RequestType.Mission:
+                                            <span class="badge bg-success bg-opacity-10 text-success">ماموریت</span>
+                                            break;
+                                    }
+                                </td>
+
+                                <!-- Details -->
+                                <td>
+                                    @if (item.LeaveRequest != null)
+                                    {
+                                        @item.LeaveRequest.LeaveType
+                                    }
+                                    else if (item.OvertimeRequest != null)
+                                    {
+                                        @item.OvertimeRequest.OvertimeType
+                                    }
+                                    else if (item.MissionRequest != null)
+                                    {
+                                        @item.MissionRequest.MissionType
+                                    }
+                                </td>
+
+                                <!-- Date -->
+                                <td>
+                                    @item.CreatedAt.ToString("yyyy/MM/dd")
+                                </td>
+
+                                <!-- Status -->
+                                <td>
+                                    @switch (item.Status)
+                                    {
+                                        case RequestStatus.Pending:
+                                            <span class="badge-pending">در انتظار</span>
+                                            break;
+                                        case RequestStatus.Approved:
+                                            <span class="badge-approved">تایید شده</span>
+                                            break;
+                                        case RequestStatus.Rejected:
+                                            <span class="badge-rejected">رد شده</span>
+                                            break;
+                                    }
+                                </td>
+
+                                <!-- Actions -->
+                                <td>
+                                    <a asp-page="/Request/Details" asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-light" title="مشاهده">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+
+                                    @if (item.Status == RequestStatus.Pending)
+                                    {
+                                        <a asp-page="/Request/Cancel" asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-light text-danger" title="لغو">
+                                            <i class="bi bi-x-circle"></i>
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="d-flex justify-content-between align-items-center p-3 border-top">
+                <span class="text-muted small" data-fa="نمایش ۱-۶ از ۶ درخواست" data-en="Showing 1-6 of 6 requests">نمایش ۱-۶ از ۶ درخواست</span>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item disabled"><a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a></li>
+                        <li class="page-item active"><a class="page-link" href="#">۱</a></li>
+                        <li class="page-item disabled"><a class="page-link" href="#"><i class="bi bi-chevron-left"></i></a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>

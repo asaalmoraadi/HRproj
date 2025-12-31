@@ -1,10 +1,166 @@
 ﻿@page
 @model IndexModel
+@using Domain.Models
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<User> UserManager
 @{
     ViewData["Title"] = "Home page";
 }
+@{
+    var currentUser = await UserManager.GetUserAsync(User);
+    var fullName = currentUser != null
+        ? $"{currentUser.FirstName} {currentUser.LastName}"
+        : "کاربر";
+}
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Dashboard Page -->
+<div id="dashboardPage" class="page-section active">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="mb-1">
+                <span data-en="Welcome back, " data-fa="خوش برگشتی، "></span>
+                <span id="welcomeUserName">@fullName</span>!
+            </h4>
+            <p class="text-muted mb-0" data-en="Here's what's happening with your requests today."  data-fa="درخواست‌های شما امروز به چه صورت است."></p>
+        </div>
+        <span class="text-muted" id="currentDate"></span>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted mb-1" data-en="Leave Balance" data-fa="مانده مرخصی"></p>
+                        <h3 class="mb-0">18 <small class="text-muted fs-6" data-en="days"  data-fa="روز"></small></h3>
+                    </div>
+                    <div class="stat-icon blue">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted mb-1" data-en="Pending Requests"  data-fa="درخواست‌های در انتظار"></p>
+                        <h3 class="mb-0">3</h3>
+                    </div>
+                    <div class="stat-icon orange">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted mb-1" data-en="Approved This Month"  data-fa="تأیید شده این ماه"></p>
+                        <h3 class="mb-0">7</h3>
+                    </div>
+                    <div class="stat-icon green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted mb-1" data-en="Overtime Hours"  data-fa="ساعت اضافه‌کاری"></p>
+                        <h3 class="mb-0">12 <small class="text-muted fs-6" data-en="hrs"  data-fa="ساعت"></small></h3>
+                    </div>
+                    <div class="stat-icon purple">
+                        <i class="bi bi-clock"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="content-card mb-4">
+        <div class="card-header-custom">
+            <h5><i class="bi bi-lightning-charge text-primary"></i> <span data-en="Quick Actions"  data-fa="عملیات سریع"></span></h5>
+        </div>
+        <div class="card-body-custom">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="/Request/LeaveRequest" class="quick-action">
+                        <div class="quick-action-icon" style="background: rgba(37, 99, 235, 0.1); color: var(--primary-blue);">
+                            <i class="bi bi-calendar-plus"></i>
+                        </div>
+                        <h6 class="mb-1" data-en="Request Leave"  data-fa="درخواست مرخصی"></h6>
+                        <small class="text-muted" data-en="Submit a new leave request"  data-fa="ارسال درخواست مرخصی جدید"></small>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/Request/MissionRequest" class="quick-action">
+                        <div class="quick-action-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <i class="bi bi-briefcase"></i>
+                        </div>
+                        <h6 class="mb-1" data-en="Request Mission"  data-fa="درخواست ماموریت"></h6>
+                        <small class="text-muted" data-en="Submit a mission request"  data-fa="ارسال درخواست ماموریت"></small>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="/Request/OvertimePermission" class="quick-action">
+                        <div class="quick-action-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+                        <h6 class="mb-1" data-en="Overtime Permission"  data-fa="مجوز اضافه‌کاری"></h6>
+                        <small class="text-muted" data-en="Request overtime approval"  data-fa="درخواست تایید اضافه‌کاری"></small>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Requests -->
+    <div class="content-card">
+        <div class="card-header-custom d-flex justify-content-between align-items-center">
+            <h5><i class="bi bi-clock-history text-primary"></i> <span data-en="Recent Requests"  data-fa="درخواست‌های اخیر"></span></h5>
+            <a href="#" class="btn btn-sm btn-light" data-en="View All"  data-fa="مشاهده همه"></a>
+        </div>
+        <div class="card-body-custom p-0">
+            <div class="table-responsive">
+                <table class="table table-custom mb-0">
+                    <thead>
+                        <tr>
+                            <th data-en="Request Type"  data-fa="نوع درخواست"></th>
+                            <th data-en="Date"  data-fa="تاریخ"></th>
+                            <th data-en="Status"  data-fa="وضعیت"></th>
+                            <th data-en="Submitted"  data-fa="تاریخ ثبت"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i class="bi bi-calendar-event text-primary me-2"></i><span data-en="Annual Leave"  data-fa="مرخصی سالانه"></span></td>
+                            <td>Dec 25, 2024</td>
+                            <td><span class="badge-pending" data-en="Pending"  data-fa="در انتظار"></span></td>
+                            <td>Dec 15, 2024</td>
+                        </tr>
+                        <tr>
+                            <td><i class="bi bi-briefcase text-success me-2"></i><span data-en="Daily Mission"  data-fa="ماموریت روزانه"></span></td>
+                            <td>Dec 20, 2024</td>
+                            <td><span class="badge-approved" data-en="Approved"  data-fa="تایید شده"></span></td>
+                            <td>Dec 14, 2024</td>
+                        </tr>
+                        <tr>
+                            <td><i class="bi bi-clock text-purple me-2"></i><span data-en="Daily Overtime"  data-fa="اضافه‌کاری روزانه"></span></td>
+                            <td>Dec 18, 2024</td>
+                            <td><span class="badge-approved" data-en="Approved"  data-fa="تایید شده"></span></td>
+                            <td>Dec 12, 2024</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+  
+
